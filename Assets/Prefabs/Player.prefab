@@ -356,6 +356,8 @@ GameObject:
   - component: {fileID: 7284752184909026462}
   - component: {fileID: 8921045099863888603}
   - component: {fileID: 3119601421941509057}
+  - component: {fileID: 594082553228062758}
+  - component: {fileID: 4118732642466141741}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -585,9 +587,9 @@ MonoBehaviour:
   - ammoType: 0
     ammoAmount: 10
   - ammoType: 1
-    ammoAmount: 5
+    ammoAmount: 10
   - ammoType: 2
-    ammoAmount: 0
+    ammoAmount: 10
 --- !u!114 &8921045099863888603
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -613,6 +615,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 777da988fb63e4d4b809fbc2e8e15f3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCollisions
+--- !u!114 &594082553228062758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5297484695764288929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd9471f5b3da38447abaa50d1389b217, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeathHandler
+--- !u!114 &4118732642466141741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5297484695764288929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbce4ba08ad9f2541a565b9b488d996e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DisplayDamage
+  impactCanvas: {fileID: 0}
+  impactTime: 0.3
 --- !u!1 &7837397432370871797
 GameObject:
   m_ObjectHideFlags: 0
@@ -836,11 +864,12 @@ MonoBehaviour:
   range: 75
   shotCooldown: 0.1
   ammoType: 1
-  ammo: {fileID: 0}
+  ammo: {fileID: 7284752184909026462}
   damage: 10
   muzzleFlash: {fileID: 6289411714134684362}
-  hitEffect: {fileID: 0}
+  hitEffect: {fileID: 100010, guid: 6cecaf645c245c84bb9b1ca4dba09fe3, type: 3}
   hitEffectLifetime: 0.1
+  ammoText: {fileID: 0}
 --- !u!114 &5304274290318479332
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -854,7 +883,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponZoom
   fpsCamera: {fileID: 0}
-  fpsController: {fileID: 0}
+  fpsController: {fileID: 1611232241926889944}
   zoomedOutFOV: 40
   zoomedInFOV: 20
   zoomedOutSensitivity: 1
@@ -1031,12 +1060,13 @@ MonoBehaviour:
   FPCamera: {fileID: 0}
   range: 100
   shotCooldown: 0.5
-  ammoType: 0
-  ammo: {fileID: 0}
+  ammoType: 2
+  ammo: {fileID: 7284752184909026462}
   damage: 30
   muzzleFlash: {fileID: 1680598176625663118}
-  hitEffect: {fileID: 0}
+  hitEffect: {fileID: 100010, guid: 6cecaf645c245c84bb9b1ca4dba09fe3, type: 3}
   hitEffectLifetime: 0.1
+  ammoText: {fileID: 0}
 --- !u!1001 &2171350821295266871
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1276,6 +1306,7 @@ MonoBehaviour:
   muzzleFlash: {fileID: 762169441139677662}
   hitEffect: {fileID: 100010, guid: 6cecaf645c245c84bb9b1ca4dba09fe3, type: 3}
   hitEffectLifetime: 0.1
+  ammoText: {fileID: 0}
 --- !u!4 &7231363797351510178 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4807936623768860, guid: 509dff16c6aa1f140b647832785db7cf, type: 3}
